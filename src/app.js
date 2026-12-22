@@ -3,6 +3,7 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const { listarSalas } = require('./salas');
+const { crearReserva } = require('./reservas');
 
 const CARPETA_PUBLICA = path.join(__dirname, '..', 'public');
 const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8' };
@@ -32,7 +33,7 @@ function servirArchivo(res, ruta) {
   fs.createReadStream(archivo).pipe(res);
 }
 
-async function manejar(req, res) {
+async function manejar(req, res, ahora) {
   const url = new URL(req.url, 'http://localhost');
   const ruta = url.pathname;
 
@@ -41,6 +42,10 @@ async function manejar(req, res) {
   }
   if (req.method === 'GET' && ruta === '/api/salas') {
     return responderJson(res, 200, listarSalas());
+  }
+  if (req.method === 'POST' && ruta === '/api/reservas') {
+    const { estado, error, reserva } = crearReserva(await leerCuerpo(req), ahora());
+    return responderJson(res, estado, error ? { error } : reserva);
   }
   if (ruta.startsWith('/api/')) {
     return responderJson(res, 404, { error: 'Ruta no encontrada' });
@@ -51,9 +56,10 @@ async function manejar(req, res) {
   return responderJson(res, 405, { error: 'Método no permitido' });
 }
 
-function crearApp() {
+// Las pruebas pasan su propio reloj en «ahora»; sin él se usa la hora real.
+function crearApp({ ahora = () => new Date() } = {}) {
   return http.createServer((req, res) => {
-    manejar(req, res).catch(() => responderJson(res, 500, { error: 'Error interno' }));
+    manejar(req, res, ahora).catch(() => responderJson(res, 500, { error: 'Error interno' }));
   });
 }
 
