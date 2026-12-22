@@ -1,0 +1,24 @@
+# Secretos: nunca se suben
+.env
+.env.*
+!.env.example
+
+# Configuración personal de Claude Code
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Dependencias y resultados de compilación
+node_modules/
+dist/
+build/
+coverage/
+.angular/
+bin/
+obj/
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

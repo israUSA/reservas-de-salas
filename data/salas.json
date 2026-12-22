@@ -1,0 +1,6 @@
+[
+  { "id": 1, "nombre": "Sala Andes", "capacidad": 6, "piso": 2 },
+  { "id": 2, "nombre": "Sala Pacífico", "capacidad": 12, "piso": 3 },
+  { "id": 3, "nombre": "Sala Caribe", "capacidad": 4, "piso": 3 },
+  { "id": 4, "nombre": "Sala Amazonas", "capacidad": 20, "piso": 5 }
+]

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reservas de salas</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { text-align: left; padding: .5rem; border-bottom: 1px solid #ddd; }
+    .error { color: #a00; }
+  </style>
+</head>
+<body>
+  <h1>Reservas de salas</h1>
+  <h2>Salas</h2>
+  <table>
+    <thead><tr><th>Sala</th><th>Capacidad</th><th>Piso</th></tr></thead>
+    <tbody id="salas"></tbody>
+  </table>
+  <p id="mensaje" role="status"></p>
+  <!-- Aquí va el formulario para reservar (función 4 de docs/requerimiento.md). -->
+  <script src="app.js"></script>
+</body>
+</html>

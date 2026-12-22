@@ -1,0 +1,13 @@
+{
+  "name": "reservas-de-salas",
+  "version": "1.0.0",
+  "description": "Proyecto integrador del curso: reservas de salas de reunión (Node.js, sin dependencias)",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
